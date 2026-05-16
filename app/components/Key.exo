@@ -1,0 +1,3 @@
+component Key(label, kind, action) {
+  button.key(class={kind}) "{label}" on click -> press({label})
+}

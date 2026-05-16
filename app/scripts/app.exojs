@@ -1,0 +1,36 @@
+state display = "0"
+state acc     = 0
+state op      = ""
+state cleared = true
+
+action press(key) {
+  if key == "C" {
+    display = "0"  acc = 0  op = ""  cleared = true
+    return
+  }
+  if isDigit(key) or key == "." {
+    if cleared { display = key  cleared = false }
+    else { display = display + key }
+    return
+  }
+  if key == "=" {
+    let n = parseFloat(display)
+    display = compute(acc, n, op)
+    op = ""
+    cleared = true
+    return
+  }
+  // operator
+  acc = parseFloat(display)
+  op = key
+  cleared = true
+}
+
+action compute(a, b, op) {
+  if op == "+" { return a + b }
+  if op == "-" { return a - b }
+  if op == "×" { return a * b }
+  if op == "÷" { return a / b }
+  if op == "%" { return a % b }
+  return b
+}

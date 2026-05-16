@@ -1,0 +1,3 @@
+component Display(value) {
+  div.display "{value}"
+}

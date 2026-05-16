@@ -1,0 +1,15 @@
+@page "/" layout="main" title="Calculator" {
+  section.calc {
+    Display(value={display})
+    div.keys {
+      Key(label="C",  kind="op")
+      Key(label="±",  kind="op")
+      Key(label="%",  kind="op")
+      Key(label="÷",  kind="op")
+      Key(label="7")  Key(label="8")  Key(label="9")  Key(label="×", kind="op")
+      Key(label="4")  Key(label="5")  Key(label="6")  Key(label="-", kind="op")
+      Key(label="1")  Key(label="2")  Key(label="3")  Key(label="+", kind="op")
+      Key(label="0")  Key(label=".")  Key(label="=",  kind="eq")
+    }
+  }
+}
